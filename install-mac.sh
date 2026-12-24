@@ -5,7 +5,7 @@ set -euo pipefail
 
 VERSION="0.13.0"
 SHA="4f31a6a023ceb430e074038869dd33ee56e409ea0b6f9436eea4d8e419d5a1f2"
-FROM="${RIZZ_BASE:-https://github.com/glowup-rizz-tools/rizz-notch/releases/download/v0.13.1}"
+FROM="${RIZZ_BASE:-https://github.com/glowup-rizz-tools/rizz-notch/releases/download/v0.13.2}"
 NAME="RIZZ Notch"
 ID="com.glowuprizz.notch.mac"
 WORK=""
