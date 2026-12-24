@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RIZZ Notch 설치</title>
+<title>RIZZ Notch 설치</title><link rel="manifest" href="app.webmanifest"><link rel="icon" href="assets/record-192.png">
 <style>
 :root{color-scheme:light dark;--bg:#fff;--fg:#16181d;--sub:#5d6470;--line:#e3e6eb;--box:#f5f6f8;--go:#d92d35}
 @media(prefers-color-scheme:dark){:root{--bg:#121316;--fg:#f1f2f4;--sub:#a3a9b4;--line:#2c2f36;--box:#1c1e23;--go:#e5484d}}
@@ -48,11 +48,16 @@ footer{border-top:1px solid var(--line);margin-top:12px;padding-top:16px;color:v
 </ol></section>
 
 <section id="android"><ol>
-<li><b>녹음 주소를 복사해요</b><code id="rec">https://erp.glowuprizz.com/archive?record=private</code><button class="go" data-copy="rec">주소 복사</button></li>
-<li><b>루틴을 만들어요</b>설정, 모드 및 루틴, 루틴, + 를 차례로 눌러요. 조건은 <strong>수동으로 실행</strong>, 동작은 <strong>웹사이트로 이동</strong>을 고르고 주소를 붙여 넣어요.</li>
-<li><b>홈 화면에 추가해요</b>이름을 ERP 녹음으로 저장하고 위젯 추가를 눌러요.</li>
-<li><b>위젯을 한 번 눌러요</b>ERP에 로그인하고 마이크는 <strong>사이트 방문 중에 허용</strong>을 골라요.</li>
-</ol></section>
+<li><b>녹음 버튼을 설치해요</b><button class="go" id="add">ERP 녹음 설치</button><span class="note" id="addnote">버튼을 누르고, 뜨는 창에서 설치를 한 번 더 눌러요.</span></li>
+<li><b>홈 화면의 ERP 녹음을 눌러요</b>ERP에 로그인하고 마이크는 <strong>사이트 방문 중에 허용</strong>을 골라요. 처음 한 번만 하면 돼요.</li>
+</ol>
+<details><summary>설치가 안 되나요?</summary>
+<p>아래처럼 직접 만들 수도 있어요.</p>
+<p><b>녹음 주소를 복사해요</b><code id="rec">https://erp.glowuprizz.com/archive?record=private</code><button class="go" data-copy="rec">주소 복사</button></p>
+<p><b>루틴을 만들어요</b>설정, 모드 및 루틴, 루틴, + 를 차례로 눌러요. 조건은 <strong>수동으로 실행</strong>, 동작은 <strong>웹사이트로 이동</strong>을 고르고 주소를 붙여 넣어요.</p>
+<p><b>홈 화면에 추가해요</b>이름을 ERP 녹음으로 저장하고 위젯 추가를 눌러요.</p>
+<p><b>위젯을 한 번 눌러요</b>ERP에 로그인하고 마이크는 <strong>사이트 방문 중에 허용</strong>을 골라요.</p>
+</details></section>
 
 <footer>다른 기기 방법 보기<br><button data-to="mac">맥</button><button data-to="win">윈도우</button><button data-to="ios">아이폰</button><button data-to="android">갤럭시</button></footer>
 </main><script>
@@ -62,6 +67,15 @@ const me=/Android/.test(ua)?"android":/iPhone|iPad/.test(ua)||(/Mac/.test(ua)&&n
 function show(d){for(const s of document.querySelectorAll("section"))s.classList.toggle("on",s.id===(d==="mac"||d==="win"?"pc":d));
  title.textContent=d==="mac"||d==="win"?"RIZZ Notch 설치":"ERP 녹음 버튼 추가";keys.textContent=d==="win"?"Ctrl+Shift+E":"⌘⇧E";here.textContent=d==="win"?"이 PC":"이 Mac";macmore.hidden=d==="win";for(const e of document.querySelectorAll("[data-os]"))e.hidden=e.dataset.os!==d;sub.textContent=names[d]+"용 안내예요. 순서대로만 하면 돼요."}
 show(me);
+// 갤럭시: 크롬이 설치할 수 있다고 알려 주면 버튼 하나로 홈 화면에 아이콘을 만든다. 삼성 인터넷이나 슬랙 안에서 열렸으면 크롬으로 넘긴다
+let ask=null;const inChrome=new URLSearchParams(location.search).has("chrome"),plain=/Chrome\//.test(ua)&&!/SamsungBrowser|; wv\)|EdgA|OPR|Whale/.test(ua);
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;add.textContent="ERP 녹음 설치";addnote.textContent="버튼을 누르고, 뜨는 창에서 설치를 한 번 더 눌러요."});
+addEventListener("appinstalled",()=>{ask=null;add.disabled=true;add.textContent="설치했어요";addnote.textContent="홈 화면이나 앱 목록에서 ERP 녹음을 찾아 눌러요."});
+if(me==="android"&&!plain)add.textContent="크롬에서 열기",addnote.textContent="크롬이 열리면 설치 버튼을 눌러요.";
+add.addEventListener("click",async()=>{
+ if(ask){const e=ask;ask=null;await e.prompt();return}
+ if(!inChrome){location.href="intent://"+location.host+location.pathname+"?chrome=1#Intent;scheme=https;package=com.android.chrome;end";return}
+ addnote.textContent="이미 설치했다면 홈 화면에서 ERP 녹음을 눌러요. 아니면 크롬 오른쪽 위 ⋮ 를 누르고 홈 화면에 추가, 설치를 골라요."});
 document.addEventListener("click",async e=>{const b=e.target;if(b.dataset.to){show(b.dataset.to);scrollTo(0,0)}
  if(b.dataset.copy){const el=document.getElementById(b.dataset.copy),old=b.textContent;try{await navigator.clipboard.writeText(el.textContent);b.textContent="복사했어요"}catch{getSelection().selectAllChildren(el);b.textContent="위 글을 길게 눌러 복사해 주세요"}setTimeout(()=>b.textContent=old,2500)}});
 </script></body></html>

@@ -1,0 +1,17 @@
+{
+  "id": "/rizz-notch/record/",
+  "name": "ERP 녹음",
+  "short_name": "ERP 녹음",
+  "description": "ERP 비공개 녹음을 바로 엽니다",
+  "lang": "ko",
+  "start_url": "record/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121316",
+  "theme_color": "#121316",
+  "icons": [
+    { "src": "assets/record-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/record-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/record-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
