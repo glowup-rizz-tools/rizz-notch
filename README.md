@@ -27,7 +27,7 @@ https://github.com/glowup-rizz-tools/rizz-notch 이거 보고 RIZZ Notch 설치�
 
 ## 할 수 있는 일
 
-| | |
+| 기능 | 하는 일 |
 |---|---|
 | **녹음** | 버튼 한 번으로 ERP 비공개 녹음을 시작합니다 |
 | **일정** | 내 일정과 회의실 예약을 봅니다 |
