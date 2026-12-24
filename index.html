@@ -8,7 +8,7 @@
 main{max-width:560px;margin:0 auto;padding:48px 20px}h1{font-size:28px;line-height:1.3;margin:0 0 4px}.sub{color:var(--sub);margin:0 0 28px}
 section{display:none}section.on{display:block}ol{list-style:none;margin:0;padding:0;counter-reset:n}
 li{counter-increment:n;position:relative;padding:0 0 24px 44px}li:before{content:counter(n);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--box);text-align:center;font-weight:700;font-size:15px;line-height:28px}
-li>b:first-child{display:block;margin-bottom:4px}.hero{margin:0 0 28px}.hero img{display:block;width:100%;border-radius:14px}.note{color:var(--sub);font-size:15px;display:block}
+li>b:first-child{display:block;margin-bottom:4px}.hero{margin:0 0 28px}.hero img{display:block;width:100%;border-radius:14px}details{border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:0 0 20px}summary{padding:14px 0;font-weight:700;cursor:pointer}details p{margin:0 0 16px}details b{display:block}.note{color:var(--sub);font-size:15px;display:block}
 code{display:block;background:var(--box);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 button.go{width:100%;min-height:50px;border:0;border-radius:12px;background:var(--go);color:#fff;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer}button.go:disabled{background:var(--line);color:var(--sub);cursor:default}
 footer{border-top:1px solid var(--line);margin-top:12px;padding-top:16px;color:var(--sub);font-size:15px}footer button{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;padding:10px 8px;cursor:pointer}
@@ -17,9 +17,14 @@ footer{border-top:1px solid var(--line);margin-top:12px;padding-top:16px;color:v
 
 <section id="pc"><p class="hero"><img src="assets/hero.jpg" alt="RIZZ Notch 화면"></p><ol>
 <li><b>설치 문장을 복사해요</b><button class="go" data-copy="line">설치 문장 복사</button><code id="line">https://github.com/glowup-rizz-tools/rizz-notch 이거 보고 RIZZ Notch 설치해 줘.</code></li>
-<li><b>Aside에 붙여 넣어요</b><span id="keys"></span>로 새 작업을 열고, 권한을 <strong>모두 허용</strong>으로 바꾼 뒤 붙여 넣어 보내요.<span class="note">권한은 이 작업에만 적용돼요.</span></li>
+<li><b>Aside에 붙여 넣어요</b><span id="keys"></span>로 새 작업을 열고, 입력칸의 권한을 <strong>모두 허용</strong>으로 바꾼 뒤 붙여 넣어 보내요.<span class="note">확인 창이 뜨면 켜 주세요. 이 작업에만 적용돼요.</span></li>
 <li><b>노치가 뜨면 로그인해요</b>ERP와 슬랙에 한 번씩만 하면 돼요.</li>
-</ol></section>
+</ol>
+<details><summary>Aside가 설치하지 못한다고 하나요?</summary>
+<p><b>"모두 허용"으로 바꾸라고 할 때</b>입력칸의 권한을 <strong>모두 허용</strong>으로 바꾸고 같은 문장을 다시 보내요.</p>
+<p><b>컴퓨터 제어나 Computer Use가 꺼져 있다고 할 때</b>Aside <strong>설정 → 도구 → 연동</strong>에서 <strong><span id="here"></span></strong> 아래 Computer Use의 <strong>허용</strong>을 눌러요.<span id="macmore"> 이어서 맥 설정이 열리면 Aside Computer Use의 손쉬운 사용과 화면 기록을 켜요.</span></p>
+<p><b>그래도 안 될 때</b>보안 설정은 끄지 말고 화면을 찍어 AI팀에 보내 주세요.</p>
+</details></section>
 
 <section id="ios"><ol>
 <li><b>녹음 주소를 복사해요</b><code id="rec2">https://erp.glowuprizz.com/archive?record=private</code><button class="go" data-copy="rec2">주소 복사</button></li>
@@ -42,7 +47,7 @@ const ua=navigator.userAgent, names={mac:"맥",win:"윈도우",ios:"아이폰",a
 // 아이패드는 자신을 맥이라고 알려서 터치 여부로 가른다
 const me=/Android/.test(ua)?"android":/iPhone|iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Windows/.test(ua)?"win":"mac";
 function show(d){for(const s of document.querySelectorAll("section"))s.classList.toggle("on",s.id===(d==="mac"||d==="win"?"pc":d));
- title.textContent=d==="mac"||d==="win"?"RIZZ Notch 설치":"ERP 녹음 버튼 추가";keys.textContent=d==="win"?"Ctrl+Shift+E":"⌘⇧E";sub.textContent=names[d]+"용 안내예요. 순서대로만 하면 돼요."}
+ title.textContent=d==="mac"||d==="win"?"RIZZ Notch 설치":"ERP 녹음 버튼 추가";keys.textContent=d==="win"?"Ctrl+Shift+E":"⌘⇧E";here.textContent=d==="win"?"이 PC":"이 Mac";macmore.hidden=d==="win";sub.textContent=names[d]+"용 안내예요. 순서대로만 하면 돼요."}
 show(me);
 document.addEventListener("click",async e=>{const b=e.target;if(b.dataset.to){show(b.dataset.to);scrollTo(0,0)}
  if(b.dataset.copy){const el=document.getElementById(b.dataset.copy),old=b.textContent;try{await navigator.clipboard.writeText(el.textContent);b.textContent="복사했어요"}catch{getSelection().selectAllChildren(el);b.textContent="위 글을 길게 눌러 복사해 주세요"}setTimeout(()=>b.textContent=old,2500)}});

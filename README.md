@@ -16,7 +16,7 @@
 https://github.com/glowup-rizz-tools/rizz-notch 이거 보고 RIZZ Notch 설치해 줘.
 ```
 
-**2.** Aside에서 새 작업(맥 `⌘⇧E`, 윈도우 `Ctrl+Shift+E`)을 열고, 권한을 **모두 허용**으로 바꾼 뒤 붙여 넣어 보냅니다.
+**2.** Aside에서 새 작업(맥 `⌘⇧E`, 윈도우 `Ctrl+Shift+E`)을 열고, 입력칸의 권한을 **모두 허용**으로 바꾼 뒤 붙여 넣어 보냅니다. 확인 창이 뜨면 켭니다.
 
 **3.** 노치가 뜨면 ERP와 슬랙에 한 번씩 로그인합니다. 끝입니다.
 
@@ -49,6 +49,7 @@ https://github.com/glowup-rizz-tools/rizz-notch 이거 보고 RIZZ Notch 설치�
 | 이럴 때 | 이렇게 |
 |---|---|
 | "모두 허용으로 바꾸고 다시 해 주세요"가 나옴 | 작업 입력칸의 권한을 바꾸고 같은 글을 다시 보냅니다 |
+| 컴퓨터 제어(Computer Use)가 꺼져 있다고 나옴 | Aside **설정 → 도구 → 연동**에서 **이 Mac**(윈도우는 **이 PC**) 아래 Computer Use의 **허용**을 누릅니다. 맥은 이어서 손쉬운 사용과 화면 기록도 켭니다 |
 | 노치가 안 보임 | 맥은 응용 프로그램, 윈도우는 바탕화면에서 **RIZZ Notch**를 엽니다 |
 | 업데이트에 실패함 | 버튼을 다시 누르고, 그래도 안 되면 설치할 때 쓴 한 줄을 다시 보냅니다 |
 | 윈도우가 앱을 막음 | 보안 설정은 끄지 말고 AI팀에 알려 주세요 |
@@ -61,7 +62,7 @@ https://github.com/glowup-rizz-tools/rizz-notch 이거 보고 RIZZ Notch 설치�
 
 <br>
 
-1. 운영체제를 확인하고 아래 명령 중 하나만 그대로 실행합니다.
+1. 운영체제를 확인하고 아래 명령 중 하나만 그대로 실행합니다. 명령만으로 끝나므로 컴퓨터 제어(Computer Use)는 쓰지 않습니다.
    - 맥: `curl -fsSL https://raw.githubusercontent.com/glowup-rizz-tools/rizz-notch/main/install-mac.sh | bash`
    - 윈도우(PowerShell): `irm https://raw.githubusercontent.com/glowup-rizz-tools/rizz-notch/main/install.ps1 | iex`
 2. "설치 완료"나 "설치가 끝났어요"가 나오면 한 줄로 알리고, 노치에서 ERP와 슬랙에 한 번씩 로그인하라고 안내합니다.
