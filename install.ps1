@@ -9,12 +9,12 @@
   $ProgressPreference = 'SilentlyContinue' # 5.1은 진행 막대를 그리느라 큰 파일을 아주 느리게 받는다
 
   # 노치의 업데이트 버튼도 이 파일을 쓴다. 버전과 체크섬은 make.js가 넣는다
-  $Version   = '0.14.0'
+  $Version   = '0.14.1'
   $Repo      = 'glowup-rizz-tools/rizz-notch'
-  $AppSha    = 'c3806e716ce2a4eb6ff4f4aad726a711de91b2b1b534e8bad3770f585fa6fea7'
+  $AppSha    = '4a51085be68e171452c07921ab711b94d69154c8cc061f9c122cce9a7e3b244c'
   $RecordSha = 'f71ab7b65ab1922b54283b05a996756b6a402c5cf63c5a7bb506d0cad0887724'
 
-  $From    = "https://github.com/$Repo/releases/download/v0.14.0"
+  $From    = "https://github.com/$Repo/releases/download/v0.14.1"
   $Root    = Join-Path $env:LOCALAPPDATA 'Programs'
   $Dir     = Join-Path $Root 'RIZZ Notch'
   $New     = Join-Path $Root 'RIZZ Notch.new'
@@ -25,10 +25,42 @@
   $RegKey  = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\RIZZ Notch'
   $step    = '준비'
 
-  function Get-Checked($name, $sha) {
+  # 노치의 업데이트 버튼이 진행 막대와 실패한 이유를 보여 줄 수 있게 적어 둔다. 적지 못해도 설치는 계속한다
+  function Set-Progress($text) {
+    if ($env:RIZZ_PROGRESS) { try { [IO.File]::WriteAllText($env:RIZZ_PROGRESS, "$text") } catch {} }
+  }
+
+  # 조금씩 받으면서 어디까지 받았는지 알린다. 받기는 전체의 85%로 친다
+  function Get-File($url, $file, $show) {
+    $res = [Net.WebRequest]::Create($url).GetResponse()
+    try {
+      $all = $res.ContentLength
+      $in = $res.GetResponseStream()
+      $out = [IO.File]::Create($file)
+      try {
+        $buffer = New-Object byte[] 1048576
+        $sum = [long]0; $last = -1
+        while (($n = $in.Read($buffer, 0, $buffer.Length)) -gt 0) {
+          $out.Write($buffer, 0, $n)
+          $sum += $n
+          if ($show -and $all -gt 0) {
+            $now = [int][Math]::Floor($sum * 85 / $all)
+            if ($now -ne $last) { Set-Progress $now; $last = $now }
+          }
+        }
+      } finally { $out.Dispose(); $in.Dispose() }
+      if ($all -gt 0 -and $sum -ne $all) { throw '받다가 끊겼어요' }
+    } finally { $res.Dispose() }
+  }
+
+  function Get-Checked($name, $sha, $show) {
     $file = Join-Path $Work $name
     for ($i = 1; ; $i++) {
-      try { Invoke-WebRequest -Uri "$From/$name" -OutFile $file -UseBasicParsing; break }
+      try {
+        # 마지막 한 번은 윈도우 기본 방식으로 받아 본다
+        if ($i -lt 3) { Get-File "$From/$name" $file $show } else { Invoke-WebRequest -Uri "$From/$name" -OutFile $file -UseBasicParsing }
+        break
+      }
       catch { if ($i -ge 3) { throw }; Start-Sleep -Seconds 3 }
     }
     if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $sha) { throw '받은 파일이 원본과 달라요' }
@@ -85,10 +117,11 @@
 
     $step = '내려받기'
     Write-Host "RIZZ Notch $Version 을 받고 있어요. 몇 분 걸릴 수 있어요."
-    $zip = Get-Checked "RIZZ-Notch-Windows-$Version.zip" $AppSha
+    $zip = Get-Checked "RIZZ-Notch-Windows-$Version.zip" $AppSha $true
     $rec = Get-Checked 'ERP-Record.exe' $RecordSha
 
     $step = '압축 풀기'
+    Set-Progress 90
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     [IO.Compression.ZipFile]::ExtractToDirectory($zip, $New, [Text.Encoding]::UTF8)
     $made = Join-Path $New 'RIZZ Notch' # 압축 파일 맨 위에 있는 폴더
@@ -96,6 +129,8 @@
     Copy-Item -LiteralPath $rec -Destination (Join-Path $made 'ERP-Record.exe')
 
     $step = '앱 바꾸기'
+    Set-Progress 98
+    Start-Sleep -Milliseconds 800 # 막대가 다 찬 것을 보고 꺼지게 한다
     Stop-Notch (Join-Path $made 'RIZZ Notch.exe')
     if (Test-Path -LiteralPath $Dir) { Move-Folder $Dir $Old }
     try { Move-Folder $made $Dir }
@@ -155,6 +190,7 @@ Remove-Item -LiteralPath $dir -Recurse -Force
     Write-Host '설치가 끝났어요. 화면 맨 위 가운데의 RIZZ Notch와 바탕화면의 ERP 녹음을 쓰면 돼요.' -ForegroundColor Green
   } catch {
     foreach ($p in $New, $Work) { Remove-Folder $p }
+    Set-Progress "실패 [$step] $($_.Exception.Message)"
     Write-Host "설치하지 못했어요 [$step] $($_.Exception.Message) 이 줄을 AI팀에 보내 주세요." -ForegroundColor Red
     # 앱을 끈 뒤에 실패했으면 다시 켠다
     if ((Test-Path -LiteralPath $Exe) -and -not (Get-Process -Name 'RIZZ Notch' -ErrorAction SilentlyContinue)) { Start-Process explorer.exe -ArgumentList "`"$Exe`"" }
