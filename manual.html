@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RIZZ Notch 사용설명서</title><link rel="icon" href="assets/record-192.png">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#16181d;--sub:#5d6470;--line:#e3e6eb;--box:#f5f6f8;--go:#d92d35;--link:#0b63b0}
+@media(prefers-color-scheme:dark){:root{--bg:#121316;--fg:#f1f2f4;--sub:#a3a9b4;--line:#2c2f36;--box:#1c1e23;--go:#e5484d;--link:#7cc0f5}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+main{max-width:720px;margin:0 auto;padding:48px 20px 64px}h1{font-size:30px;line-height:1.3;margin:0 0 4px}.sub{color:var(--sub);margin:0 0 28px}
+h2{font-size:22px;line-height:1.35;margin:48px 0 10px}h2 .n{margin-right:8px}p{margin:0 0 12px}a{color:var(--link)}
+.n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--go);color:#fff;font-size:15px;font-weight:700;align-items:center;justify-content:center;vertical-align:2px}
+.map{position:relative;margin:36px 0 40px}.map img,.shot{display:block;width:100%;height:auto}.map .n{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;font-size:14px;text-decoration:none}.map .n[style*="top:0"]{margin-top:-18px}.map .n[style*="100%"]{margin-top:18px}
+.shot{max-width:330px;border-radius:12px;margin:0 0 14px}
+.keys{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:4px 20px}.keys a{display:flex;gap:10px;align-items:center;min-height:44px;color:inherit;text-decoration:none}.keys a:hover b{text-decoration:underline}.keys span:last-child{color:var(--sub);font-size:15px}.keys .n{flex:none}
+ul.do{margin:0 0 12px;padding-left:20px}ul.do li{margin:0 0 6px}.note{background:var(--box);border-radius:12px;padding:12px 16px;font-size:15px}
+.pick{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;margin:0 0 20px}.pick button{min-height:40px;padding:0 18px;border:0;border-radius:7px;background:none;color:var(--sub);font:inherit;font-size:15px;cursor:pointer}.pick button[aria-pressed=true]{background:var(--box);color:var(--fg);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:16px}td{border-top:1px solid var(--line);padding:12px 0;vertical-align:top}td:first-child{width:36%;padding-right:16px;font-weight:700}
+footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;color:var(--sub);font-size:15px}[hidden]{display:none!important}
+@media(max-width:560px){.keys{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}.map .n{width:20px;height:20px;font-size:12px}h2{margin-top:40px}td{display:block;width:auto!important}td+td{border:0;padding-top:0}td:first-child{padding-bottom:2px}}
+@media print{:root{--bg:#fff;--fg:#16181d;--sub:#5d6470;--line:#e3e6eb;--box:#f5f6f8}.pick{display:none}main{padding:0}h2{break-after:avoid}.shot,.note,tr{break-inside:avoid}.n{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><main>
+<h1>RIZZ Notch 사용설명서</h1>
+<p class="sub">화면 맨 위에 마우스를 올리면 녹음, 일정, 할 일, 슬랙봇이 한 번에 나와요.</p>
+
+<div class="pick" role="group" aria-label="내 컴퓨터"><button data-pick="mac">맥</button><button data-pick="win">윈도우</button></div>
+
+<div class="map"><img src="assets/manual-board.png" width="1320" height="1004" alt="RIZZ Notch 화면. 왼쪽 위에 녹음, AI, 의견 버튼이 있고 오른쪽 위에 새로고침과 설정이 있다. 아래 왼쪽은 일정, 오른쪽은 오늘 할 일이다.">
+<a class="n" href="#rec" style="left:7%;top:0">1</a><a class="n" href="#ai" style="left:15.6%;top:0">2</a><a class="n" href="#say" style="left:22.9%;top:0">3</a><a class="n" href="#set" style="left:95.9%;top:0">6</a><a class="n" href="#cal" style="left:27.5%;top:100%">4</a><a class="n" href="#todo" style="left:76.2%;top:100%">5</a></div>
+<ul class="keys">
+<li><a href="#rec"><span class="n">1</span><b>녹음</b><span>비공개로 바로 녹음</span></a></li>
+<li><a href="#ai"><span class="n">2</span><b>AI</b><span>슬랙봇에게 묻기</span></a></li>
+<li><a href="#say"><span class="n">3</span><b>의견</b><span>버그와 바라는 점</span></a></li>
+<li><a href="#cal"><span class="n">4</span><b>일정</b><span>오늘과 내일</span></a></li>
+<li><a href="#todo"><span class="n">5</span><b>오늘 할 일</b><span>적고 체크하기</span></a></li>
+<li><a href="#set"><span class="n">6</span><b>설정</b><span>자동 실행, 버전</span></a></li>
+</ul>
+
+<h2 id="open">열고 닫기</h2>
+<div data-os="mac"><ul class="do"><li>화면 맨 위 가운데에 마우스를 올리면 열려요.</li><li>마우스를 노치 밖으로 옮기면 저절로 닫혀요.</li></ul></div>
+<div data-os="win"><ul class="do"><li>화면 맨 위의 검은 <b>RIZZ Notch</b> 손잡이에 마우스를 올리면 열려요.</li><li>마우스를 노치 밖으로 옮기면 저절로 닫혀요.</li><li>노치 맨 윗줄의 빈 곳을 잡고 끌면 좌우로 옮길 수 있어요. 놓은 자리를 기억해요.</li></ul></div>
+<p class="note">처음 한 번은 ERP와 슬랙에 로그인해 주세요. 그다음부터는 바로 보여요.</p>
+
+<h2 id="rec"><span class="n">1</span>녹음</h2>
+<p><b>녹음</b>을 누르면 브라우저에서 ERP가 열리고 <b>비공개 녹음</b>이 바로 시작돼요. 시작을 한 번 더 누를 필요가 없어요.</p>
+<ul class="do"><li>끝낼 때는 열린 ERP 화면에서 멈춰요.</li><li>녹음은 ERP에 로그인한 사람 이름으로 저장되고, 공유하기 전에는 나만 볼 수 있어요.</li><li>처음에는 브라우저가 마이크를 써도 되는지 물어요. <b>허용</b>을 눌러 주세요.</li>
+<li data-os="mac">노치를 열지 않고 메뉴바의 빨간 마이크를 눌러도 바로 녹음돼요.</li><li data-os="win">노치를 열지 않고 바탕화면의 <b>ERP 녹음</b>을 눌러도 바로 녹음돼요.</li></ul>
+<p class="note">함께 쓰는 컴퓨터라면 ERP에 누가 로그인돼 있는지 먼저 보세요. 녹음이 그 사람 이름으로 저장돼요.</p>
+
+<h2 id="ai"><span class="n">2</span>AI</h2>
+<p><b>AI</b>를 누르면 노치 안에서 슬랙봇이 열리고, 최근에 나눈 대화를 이어 갈 수 있어요.</p>
+<ul class="do"><li><b>이전 대화</b>를 누르면 지난 대화 목록이 나와요.</li><li><b>새 대화</b>를 누르면 처음부터 시작해요.</li><li><b>일정 보기</b>를 누르면 일정과 할 일로 돌아가요.</li><li>대화하는 동안에는 마우스가 나가도 닫히지 않아요. 다른 곳을 누르면 닫혀요.</li></ul>
+
+<h2 id="say"><span class="n">3</span>의견</h2>
+<p>버그가 있거나 바라는 점이 생기면 <b>의견</b>을 눌러 주세요. 슬랙에 짧은 양식이 열려요.</p>
+<ul class="do"><li><b>버그</b>인지 <b>희망사항</b>인지 고르고 내용을 적은 뒤 <b>Submit</b>을 눌러요.</li><li>버그라면 무엇을 눌렀고 어떻게 됐는지 적고, 화면 캡처를 함께 올려 주면 빨리 고칠 수 있어요.</li><li>보낸 내용은 AI팀 담당자에게 슬랙으로 바로 가요.</li></ul>
+
+<h2 id="cal"><span class="n">4</span>일정</h2>
+<p>ERP 일정과 회의실 예약이 오늘과 내일 순서로 나와요.</p>
+<ul class="do"><li><b>내 일정</b>은 내 캘린더와 내가 참석하는 일정만, <b>전체 일정</b>은 내가 볼 수 있는 일정을 모두 보여 줘요.</li><li>일정을 누르면 ERP에서 자세한 내용이 열려요.</li></ul>
+
+<h2 id="todo"><span class="n">5</span>오늘 할 일</h2>
+<img class="shot" src="assets/manual-todo.png" width="576" height="640" alt="할 일 칸에 디자인 시안 확인이라고 적은 모습. 오른쪽에 올리기 버튼이 있다.">
+<p><b>적기.</b> 위쪽 칸에 할 일을 적고 <b>Enter</b>를 누르면 ERP 업무일지에 바로 올라가요. 적는 동안에는 마우스가 나가도 닫히지 않아요.</p>
+<p><b>체크하기.</b> 앞의 동그라미를 누르면 완료돼요. 다시 누르면 취소돼요. ERP 업무일지에도 똑같이 바뀌어요.</p>
+<ul class="do"><li>어제까지 못 끝낸 일은 <b>12/24부터</b>처럼 원래 날짜가 붙어서 계속 나와요.</li><li>새벽 6시까지는 전날 할 일도 함께 보여요.</li><li>내용을 고치거나 지우려면 할 일을 눌러 ERP에서 해 주세요.</li></ul>
+
+<h2 id="set"><span class="n">6</span>설정과 업데이트</h2>
+<ul class="do"><li>둥근 화살표는 일정과 할 일을 새로 불러와요.</li><li>맨 오른쪽 버튼을 누르면 설정이 열려요. 자동 실행을 켜고 끄거나, ERP에서 로그아웃하거나, 앱을 종료할 수 있어요.</li><li>새 버전이 나오면 날짜 자리에 파란 <b>업데이트</b> 버튼이 나와요. 누르면 알아서 바뀌고 다시 켜져요.</li></ul>
+
+<h2 id="help">잘 안 될 때</h2>
+<table><tbody data-os="mac">
+<tr><td>노치가 안 열려요</td><td><b>⌘ + 스페이스</b>를 누르고 <b>RIZZ Notch</b>를 입력한 뒤 엔터를 눌러요.</td></tr>
+<tr><td>켜져 있는데 이상해요</td><td>메뉴바의 빨간 마이크를 <b>오른쪽 클릭 → 앱 종료</b>한 뒤 다시 열어요.</td></tr>
+<tr><td>멈춰서 안 꺼져요</td><td><b>⌘ + ⌥ + esc</b>를 누르고 RIZZ Notch를 강제 종료한 뒤 다시 열어요.</td></tr>
+</tbody><tbody data-os="win">
+<tr><td>노치가 안 열려요</td><td>바탕화면의 <b>RIZZ Notch</b>를 두 번 눌러요.</td></tr>
+<tr><td>켜져 있는데 이상해요</td><td>시계 옆 RIZZ 아이콘을 <b>오른쪽 클릭 → 앱 종료</b>한 뒤 다시 열어요. 아이콘이 없으면 <b>^</b>를 눌러요.</td></tr>
+<tr><td>멈춰서 안 꺼져요</td><td><b>Ctrl + Shift + Esc</b>를 누르고 RIZZ Notch를 작업 끝내기 한 뒤 다시 열어요.</td></tr>
+</tbody><tbody>
+<tr><td>녹음이 시작되지 않아요</td><td>ERP에 로그인돼 있는지 보고, 브라우저 주소창 옆에서 마이크를 <b>허용</b>으로 바꿔요.</td></tr>
+<tr><td>할 일이 올라갔는지 모르겠어요</td><td>둥근 화살표로 새로고침해요. 목록에 없을 때만 다시 올려 주세요.</td></tr>
+<tr><td>그래도 안 돼요</td><td><a href="./">설치 페이지</a>의 문장을 Aside에 한 번 더 보내요. 지우지 않아도 새로 덮어 설치돼요. 그 뒤에도 안 되면 <b>의견</b>으로 알려 주세요.</td></tr>
+</tbody></table>
+
+<footer>아직 설치하지 않았다면 <a href="./">설치 페이지</a>를 봐 주세요. 아이폰과 갤럭시의 녹음 버튼도 그 페이지를 휴대폰으로 열면 나와요.</footer>
+</main><script>
+function pick(os){for(const e of document.querySelectorAll("[data-os]"))e.hidden=e.dataset.os!==os;for(const b of document.querySelectorAll("[data-pick]"))b.setAttribute("aria-pressed",b.dataset.pick===os)}
+pick(/Windows/.test(navigator.userAgent)?"win":"mac");
+for(const b of document.querySelectorAll("[data-pick]"))b.onclick=()=>pick(b.dataset.pick);
+</script></body></html>

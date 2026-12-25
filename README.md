@@ -23,7 +23,7 @@ https://github.com/glowup-rizz-tools/rizz-notch 이거 보고 RIZZ Notch 설치�
 > [!TIP]
 > 다음부터는 새 버전이 나오면 노치 오른쪽 위에 파란 **업데이트** 버튼이 나옵니다. 누르면 알아서 바뀝니다.
 
-아이폰과 갤럭시는 [휴대폰으로 이 페이지](https://glowup-rizz-tools.github.io/rizz-notch/)를 열면 맞는 방법이 나옵니다.
+**[사용설명서](https://glowup-rizz-tools.github.io/rizz-notch/manual.html)** 에 기능별로 쓰는 방법이 있습니다. 아이폰과 갤럭시는 [휴대폰으로 이 페이지](https://glowup-rizz-tools.github.io/rizz-notch/)를 열면 맞는 방법이 나옵니다.
 
 ## 할 수 있는 일
 
@@ -31,8 +31,9 @@ https://github.com/glowup-rizz-tools/rizz-notch 이거 보고 RIZZ Notch 설치�
 |---|---|
 | **녹음** | 버튼 한 번으로 ERP 비공개 녹음을 시작합니다 |
 | **일정** | 내 일정과 회의실 예약을 봅니다 |
-| **오늘 할 일** | 업무일지에 적은 일을 보고 바로 체크합니다 |
+| **오늘 할 일** | 할 일을 적으면 업무일지에 바로 올라가고, 끝낸 일은 체크합니다 |
 | **AI** | 슬랙봇과 나눈 최근 대화를 이어 갑니다 |
+| **의견** | 버그나 바라는 점을 AI팀에 슬랙으로 보냅니다 |
 
 ## 여는 방법
 
