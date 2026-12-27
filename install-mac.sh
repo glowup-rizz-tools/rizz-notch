@@ -3,9 +3,9 @@
 # 관리자 암호를 쓰지 않고, 보안 설정을 바꾸지 않는다
 set -euo pipefail
 
-VERSION="0.17.2"
-SHA="264091834de86a1e94358608682c0427f4d317342df8bae91fac440834044199"
-FROM="${RIZZ_BASE:-https://github.com/glowup-rizz-tools/rizz-notch/releases/download/v0.17.2}"
+VERSION="0.17.3"
+SHA="7e9c9f0994cb4b5058c0be32204a73aa8de1b3841daf11cde64885c6e44b18aa"
+FROM="${RIZZ_BASE:-https://github.com/glowup-rizz-tools/rizz-notch/releases/download/v0.17.3}"
 NAME="RIZZ Notch"
 ID="com.glowuprizz.notch.mac"
 WORK=""
@@ -76,6 +76,10 @@ main() {
     if [ -e "$WORK/old" ]; then mv "$WORK/old" "$APP"; fi
     fail "앱을 복사하지 못했어요. 이전 앱은 그대로 두었어요"
   fi
+
+  # 맥이 예전 아이콘을 기억하고 있지 않게 새로 등록한다
+  touch "$APP"
+  /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP" 2>/dev/null || true
 
   echo "설치 완료: $NAME $VERSION ($APP)"
   [ -n "${RIZZ_TEST:-}" ] || open_app || fail "설치는 됐지만 켜지 못했어요. 응용 프로그램에서 $NAME를 열어 주세요"
