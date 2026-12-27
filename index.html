@@ -67,21 +67,23 @@ const me=/Android/.test(ua)?"android":/iPhone|iPad/.test(ua)||(/Mac/.test(ua)&&n
 function show(d){for(const s of document.querySelectorAll("section"))s.classList.toggle("on",s.id===(d==="mac"||d==="win"?"pc":d));
  title.textContent=d==="mac"||d==="win"?"RIZZ Notch 설치":"ERP 녹음 버튼 추가";keys.textContent=d==="win"?"Ctrl+Shift+E":"⌘⇧E";here.textContent=d==="win"?"이 PC":"이 Mac";macmore.hidden=d==="win";for(const e of document.querySelectorAll("[data-os]"))e.hidden=e.dataset.os!==d;sub.textContent=names[d]+"용 안내예요. 순서대로만 하면 돼요."}
 show(me);
-// 갤럭시: 먼저 쓰던 브라우저로 연다(슬랙 같은 앱 안에서는 설치가 안 된다). 설치 신호를 주는 브라우저는 버튼 하나로 설치하고, 안 주면 메뉴 순서를 바로 보여 준다
-let ask=null;const opened=/[?&](open|chrome)=/.test(location.search);
+// 갤럭시: 먼저 쓰던 브라우저로 연다(슬랙 같은 앱 안에서는 설치가 안 된다). 설치 신호를 주는 브라우저는 버튼 하나로 설치하고, 설치 버튼을 눌러도 신호가 없을 때만 메뉴 순서를 보여 준다
+let ask=null,opened=/[?&](open|chrome)=/.test(location.search);
 const br=/; wv\)|KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV/.test(ua)?"app":/SamsungBrowser/.test(ua)?"samsung":/Firefox/.test(ua)?"firefox":/EdgA|OPR|Whale|DuckDuckGo/.test(ua)?"other":"chrome";
 const how={samsung:"<strong>메뉴(≡ 또는 ⋮) → 현재 페이지 추가 → 홈 화면 → 추가</strong><br>순서대로 눌러요.",firefox:"<strong>메뉴(⋮) → 설치 또는 홈 화면에 앱 추가</strong><br>안 보이면 더 보기 안에 있어요.",other:"<strong>브라우저 메뉴 → 앱 설치 또는 홈 화면에 추가</strong><br>순서대로 눌러요.",chrome:"이미 설치했다면 홈 화면에서 ERP 녹음을 눌러요. 아니면 크롬 오른쪽 위 ⋮ 를 누르고 홈 화면에 추가, 설치를 골라요."};
 const pkgs={chrome:"com.android.chrome",samsung:"com.sec.android.app.sbrowser",firefox:"org.mozilla.firefox"};
 const go=pkg=>location.href="intent://"+location.host+location.pathname+"?open=1#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;"+(pkg?"package="+pkg+";":"")+"end";
 const steps=()=>{if(ask)return;addnote.innerHTML=how[br];addnote.style.cssText="font-size:17px;color:inherit;margin-top:0";add.hidden=br!=="chrome";viachrome.hidden=br==="chrome"};
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;add.hidden=false;viachrome.hidden=true;addnote.style.cssText="";add.textContent="ERP 녹음 설치";addnote.textContent="버튼을 누르고, 뜨는 창에서 설치를 한 번 더 눌러요."});
+const ready=()=>{opened=true;add.hidden=false;viachrome.hidden=true;addnote.style.cssText="";add.textContent="ERP 녹음 설치";addnote.textContent="버튼을 누르고, 뜨는 창에서 설치를 한 번 더 눌러요."};
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;ready()});
 addEventListener("appinstalled",()=>{ask=null;add.disabled=true;viachrome.hidden=true;add.textContent="설치했어요";addnote.textContent="홈 화면이나 앱 목록에서 ERP 녹음을 찾아 눌러요."});
 if(me==="android"&&(!opened||br==="app"))add.textContent="브라우저에서 열기",addnote.textContent="쓰던 브라우저가 열리면 거기서 설치해요.";
-else if(me==="android"&&br!=="chrome")steps();
+else if(me==="android"&&br==="firefox")steps(); // 파이어폭스는 설치 신호를 주지 않는다
 add.addEventListener("click",async()=>{
- if(ask){const e=ask;ask=null;await e.prompt();return}
- if(br==="app"||!opened){go(pkgs[br]);if(br!=="app")setTimeout(()=>{if(!document.hidden)steps()},2000);return}
- steps()});
+ if(!ask&&(br==="app"||!opened)){go(pkgs[br]);if(br!=="app")setTimeout(()=>{if(!document.hidden)br==="firefox"?steps():ready()},2000);return}
+ for(let i=0;i<15&&!ask;i++)await new Promise(f=>setTimeout(f,200)); // 신호가 늦게 오면 최대 3초 기다린다
+ if(!ask)return steps();
+ const e=ask;ask=null;await e.prompt()});
 viachrome.addEventListener("click",()=>go("com.android.chrome"));
 document.addEventListener("click",async e=>{const b=e.target;if(b.dataset.to){show(b.dataset.to);scrollTo(0,0)}
  if(b.dataset.copy){const el=document.getElementById(b.dataset.copy),old=b.textContent;try{await navigator.clipboard.writeText(el.textContent);b.textContent="복사했어요"}catch{getSelection().selectAllChildren(el);b.textContent="위 글을 길게 눌러 복사해 주세요"}setTimeout(()=>b.textContent=old,2500)}});
