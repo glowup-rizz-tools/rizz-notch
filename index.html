@@ -48,7 +48,7 @@ footer{border-top:1px solid var(--line);margin-top:12px;padding-top:16px;color:v
 </ol></section>
 
 <section id="android"><ol>
-<li><b>녹음 버튼을 설치해요</b><button class="go" id="add">ERP 녹음 설치</button><span class="note" id="addnote">버튼을 누르고, 뜨는 창에서 설치를 한 번 더 눌러요.</span><button class="go" id="viachrome" style="margin-top:14px;background:none;border:1px solid var(--line);color:inherit" hidden>안 되면 크롬에서 설치하기</button><span id="pick" hidden><button class="go" data-open="chrome">크롬으로 열기</button><button class="go" data-open="samsung" style="margin-top:14px">삼성 인터넷으로 열기</button><button class="go" id="stay" style="margin-top:14px;background:none;border:1px solid var(--line);color:inherit"></button></span></li>
+<li><b>녹음 버튼을 설치해요</b><button class="go" id="add">ERP 녹음 설치</button><span class="note" id="addnote">버튼을 누르고, 뜨는 창에서 설치를 한 번 더 눌러요.</span><button class="go" id="viachrome" style="margin-top:14px;background:none;border:1px solid var(--line);color:inherit" hidden>안 되면 크롬에서 설치하기</button></li>
 <li><b>홈 화면의 ERP 녹음을 눌러요</b>ERP에 로그인하고 마이크는 <strong>사이트 방문 중에 허용</strong>을 골라요. 처음 한 번만 하면 돼요.</li>
 </ol>
 <details><summary>설치가 안 되나요?</summary>
@@ -68,30 +68,23 @@ function show(d){for(const s of document.querySelectorAll("section"))s.classList
  title.textContent=d==="mac"||d==="win"?"RIZZ Notch 설치":"ERP 녹음 버튼 추가";keys.textContent=d==="win"?"Ctrl+Shift+E":"⌘⇧E";here.textContent=d==="win"?"이 PC":"이 Mac";macmore.hidden=d==="win";for(const e of document.querySelectorAll("[data-os]"))e.hidden=e.dataset.os!==d;sub.textContent=names[d]+"용 안내예요. 순서대로만 하면 돼요."}
 show(me);
 // 갤럭시: 먼저 쓰던 브라우저로 연다(슬랙 같은 앱 안에서는 설치가 안 된다). 설치 신호를 주는 브라우저는 버튼 하나로 설치하고, 설치 버튼을 눌러도 신호가 없을 때만 메뉴 순서를 보여 준다
-let ask=null,staying=false;const opened=/[?&](open|chrome)=/.test(location.search);
+let ask=null;const opened=/[?&](open|chrome)=/.test(location.search);
 const br=/; wv\)|KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV/.test(ua)?"app":/SamsungBrowser/.test(ua)?"samsung":/Firefox/.test(ua)?"firefox":/EdgA|OPR|Whale|DuckDuckGo/.test(ua)?"other":"chrome";
 const how={samsung:"<strong>메뉴(≡ 또는 ⋮) → 현재 페이지 추가 → 홈 화면 → 추가</strong><br>순서대로 눌러요.",firefox:"<strong>메뉴(⋮) → 설치 또는 홈 화면에 앱 추가</strong><br>안 보이면 더 보기 안에 있어요.",other:"<strong>브라우저 메뉴 → 앱 설치 또는 홈 화면에 추가</strong><br>순서대로 눌러요.",chrome:"이미 설치했다면 홈 화면에서 ERP 녹음을 눌러요. 아니면 크롬 오른쪽 위 ⋮ 를 누르고 홈 화면에 추가, 설치를 골라요."};
-// 버튼을 누르면 바로 브라우저를 고르게 하고, 고른 앱을 콕 집어 부른다. 앱을 안 정하고 부르면 지금 창을 그리는 브라우저가 자기 자신으로 받아서
-// 새로 열리지 않는다(슬랙 안의 창도 그렇다). 같은 이유로 지금 브라우저는 고르기에서 빼고, 여기서 설치하는 버튼으로 대신한다
-const pkgs={chrome:"com.android.chrome",samsung:"com.sec.android.app.sbrowser"},label={chrome:"크롬",samsung:"삼성 인터넷",firefox:"파이어폭스",other:"브라우저"};
-const go=to=>location.href="intent://"+location.host+location.pathname+"?open=1#Intent;scheme=https;package="+pkgs[to]+";end";
-const choose=()=>{add.hidden=viachrome.hidden=true;pick.hidden=false;addnote.style.cssText="display:block;font-size:17px;color:inherit;margin:0 0 10px";addnote.textContent="어느 브라우저로 열까요?";
- for(const b of pick.querySelectorAll("[data-open]"))b.hidden=b.dataset.open===br;
- stay.hidden=br==="app";stay.textContent="지금 보는 "+label[br]+"에서 설치"};
-const steps=()=>{if(ask)return;pick.hidden=true;addnote.innerHTML=how[br]+(opened?"":"<br>앱 안에서 열린 창이면 메뉴(⋮)에서 브라우저로 여는 항목을 먼저 눌러요.");addnote.style.cssText="font-size:17px;color:inherit;margin-top:0";add.hidden=br!=="chrome";viachrome.hidden=br==="chrome"};
-const ready=()=>{staying=true;pick.hidden=true;add.hidden=false;viachrome.hidden=true;addnote.style.cssText="";add.textContent="ERP 녹음 설치";addnote.textContent="버튼을 누르고, 뜨는 창에서 설치를 한 번 더 눌러요."};
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;if(opened||staying)ready()}); // 브라우저를 고르기 전에는 신호가 와도 화면을 바꾸지 않는다
+// 버튼을 누르면 바로 크롬을 연다. 크롬이 그린 창에서는 크롬을 불러도 새로 열리지 않아서(슬랙 안의 창도 그렇다) 삼성 인터넷을 연다. 없으면 이 창에서 이어 간다
+const go=()=>{const u=location.host+location.pathname+"?open=1";location.href="intent://"+u+"#Intent;scheme=https;package="+(br==="chrome"?"com.sec.android.app.sbrowser;S.browser_fallback_url="+encodeURIComponent("https://"+u):"com.android.chrome")+";end"};
+const steps=()=>{if(ask)return;addnote.innerHTML=how[br];addnote.style.cssText="font-size:17px;color:inherit;margin-top:0";add.hidden=br!=="chrome";viachrome.hidden=br==="chrome"};
+const ready=()=>{add.hidden=false;viachrome.hidden=true;addnote.style.cssText="";add.textContent="ERP 녹음 설치";addnote.textContent="버튼을 누르고, 뜨는 창에서 설치를 한 번 더 눌러요."};
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;if(opened&&br!=="app")ready()}); // 브라우저를 열기 전에는 신호가 와도 화면을 바꾸지 않는다
 addEventListener("appinstalled",()=>{ask=null;add.disabled=true;viachrome.hidden=true;add.textContent="설치했어요";addnote.textContent="홈 화면이나 앱 목록에서 ERP 녹음을 찾아 눌러요."});
-if(me==="android"&&(!opened||br==="app"))add.textContent="브라우저에서 열기",addnote.textContent="브라우저를 고르면 열려요. 거기서 설치해요.";
+if(me==="android"&&(!opened||br==="app"))add.textContent="브라우저에서 열기",addnote.textContent="브라우저가 열리면 거기서 설치해요.";
 else if(me==="android"&&br==="firefox")steps(); // 파이어폭스는 설치 신호를 주지 않는다
 const install=async()=>{
  for(let i=0;i<15&&!ask;i++)await new Promise(f=>setTimeout(f,200)); // 신호가 늦게 오면 최대 3초 기다린다
  if(!ask)return steps();
  const e=ask;ask=null;await e.prompt()};
-add.addEventListener("click",()=>(opened&&br!=="app")||staying?install():choose());
-stay.addEventListener("click",()=>{if(br==="firefox")return steps();ready();addnote.textContent="설치 창을 준비하고 있어요.";install()});
-for(const b of pick.querySelectorAll("[data-open]"))b.addEventListener("click",()=>go(b.dataset.open));
-viachrome.addEventListener("click",()=>go("chrome"));
+add.addEventListener("click",()=>opened&&br!=="app"?install():go());
+viachrome.addEventListener("click",go);
 document.addEventListener("click",async e=>{const b=e.target;if(b.dataset.to){show(b.dataset.to);scrollTo(0,0)}
  if(b.dataset.copy){const el=document.getElementById(b.dataset.copy),old=b.textContent;try{await navigator.clipboard.writeText(el.textContent);b.textContent="복사했어요"}catch{getSelection().selectAllChildren(el);b.textContent="위 글을 길게 눌러 복사해 주세요"}setTimeout(()=>b.textContent=old,2500)}});
 </script></body></html>
