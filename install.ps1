@@ -9,12 +9,12 @@
   $ProgressPreference = 'SilentlyContinue' # 5.1은 진행 막대를 그리느라 큰 파일을 아주 느리게 받는다
 
   # 노치의 업데이트 버튼도 이 파일을 쓴다. 버전과 체크섬은 make.js가 넣는다
-  $Version   = '0.17.3'
+  $Version   = '0.17.4'
   $Repo      = 'glowup-rizz-tools/rizz-notch'
-  $AppSha    = 'bf49a9dd0db02bfb6f882284c69fe624c737e3d3c213225232672436811a393a'
+  $AppSha    = '75a24957c14618f404d05f35529d4db2190f9204c3f32cea51a2d0b1fe1b8e93'
   $RecordSha = 'f71ab7b65ab1922b54283b05a996756b6a402c5cf63c5a7bb506d0cad0887724'
 
-  $From    = "https://github.com/$Repo/releases/download/v0.17.3"
+  $From    = "https://github.com/$Repo/releases/download/v0.17.4"
   $Root    = Join-Path $env:LOCALAPPDATA 'Programs'
   $Dir     = Join-Path $Root 'RIZZ Notch'
   $New     = Join-Path $Root 'RIZZ Notch.new'
