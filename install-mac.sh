@@ -3,9 +3,9 @@
 # 관리자 암호를 쓰지 않고, 보안 설정을 바꾸지 않는다
 set -euo pipefail
 
-VERSION="0.17.4"
-SHA="ce34cc0d46c034328890ce7f6aa147d1ed8c1551e419b6c72f513a059a33ce01"
-FROM="${RIZZ_BASE:-https://github.com/glowup-rizz-tools/rizz-notch/releases/download/v0.17.4}"
+VERSION="0.17.5"
+SHA="5523364b36a7f96f82935303619c174d56d78f19bb5c2d270fd55b3735f7a012"
+FROM="${RIZZ_BASE:-https://github.com/glowup-rizz-tools/rizz-notch/releases/download/v0.17.5}"
 NAME="RIZZ Notch"
 ID="com.glowuprizz.notch.mac"
 WORK=""
