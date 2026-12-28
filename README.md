@@ -10,6 +10,8 @@
 
 ## 설치
 
+> **아이폰, 갤럭시**는 여기 말고 **[휴대폰 안내](https://glowup-rizz-tools.github.io/rizz-notch/)** 를 누르세요. 아래는 맥과 윈도우용입니다.
+
 **1.** 아래 한 줄을 복사합니다. 맥과 윈도우가 같습니다.
 
 ```
@@ -23,7 +25,7 @@ https://github.com/glowup-rizz-tools/rizz-notch 이거 보고 RIZZ Notch 설치�
 > [!TIP]
 > 다음부터는 새 버전이 나오면 노치 오른쪽 위에 **업데이트** 버튼이 나옵니다. 누르면 알아서 바뀝니다.
 
-**[사용설명서](https://glowup-rizz-tools.github.io/rizz-notch/manual.html)** 에 기능별로 쓰는 방법이 있습니다. 아이폰과 갤럭시는 [휴대폰으로 이 페이지](https://glowup-rizz-tools.github.io/rizz-notch/)를 열면 맞는 방법이 나옵니다.
+**[사용설명서](https://glowup-rizz-tools.github.io/rizz-notch/manual.html)** 에 기능별로 쓰는 방법이 있습니다.
 
 ## 할 수 있는 일
 

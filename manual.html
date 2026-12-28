@@ -22,6 +22,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;color:v
 <h1>RIZZ Notch 사용설명서</h1>
 <p class="sub">화면 맨 위에 마우스를 올리면 녹음, 일정, 할 일, 슬랙봇이 한 번에 나와요.</p>
 
+<p class="note" id="phone" hidden>이 설명서는 컴퓨터용이에요. 휴대폰에서는 ERP 녹음과 슬랙봇만 쓸 수 있어요.<br><a href="./" style="display:inline-block;padding:8px 0;font-weight:700">휴대폰 안내 보기</a></p>
 <div class="pick" role="group" aria-label="내 컴퓨터"><button data-pick="mac">맥</button><button data-pick="win">윈도우</button></div>
 
 <div class="map"><img src="assets/manual-board.png" width="1320" height="1004" alt="RIZZ Notch 화면. 왼쪽 위에 녹음 버튼과 일정, 슬랙봇을 고르는 버튼이 있고 오른쪽 위에 새로고침과 설정이 있다. 아래 왼쪽은 다음 일정과 오늘, 내일 일정, 오른쪽은 오늘 할 일이다.">
@@ -87,6 +88,7 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding-top:16px;color:v
 <footer>아직 설치하지 않았다면 <a href="./">설치 페이지</a>를 봐 주세요. 아이폰과 갤럭시의 녹음 버튼도 그 페이지를 휴대폰으로 열면 나와요.</footer>
 </main><script>
 function pick(os){for(const e of document.querySelectorAll("[data-os]"))e.hidden=e.dataset.os!==os;for(const b of document.querySelectorAll("[data-pick]"))b.setAttribute("aria-pressed",b.dataset.pick===os)}
-pick(/Windows/.test(navigator.userAgent)?"win":"mac");
+const ua=navigator.userAgent;pick(/Windows/.test(ua)?"win":"mac");
+phone.hidden=!(/Android|Linux|iPhone|iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1));
 for(const b of document.querySelectorAll("[data-pick]"))b.onclick=()=>pick(b.dataset.pick);
 </script></body></html>
