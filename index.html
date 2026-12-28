@@ -12,6 +12,9 @@ li>b:first-child{display:block;margin-bottom:4px}.hero{margin:0 0 28px}.hero img
 code{display:block;background:var(--box);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 button.go{width:100%;min-height:50px;border:0;border-radius:12px;background:var(--go);color:#fff;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer}button.go:disabled{background:var(--line);color:var(--sub);cursor:default}
 footer{border-top:1px solid var(--line);margin-top:12px;padding-top:16px;color:var(--sub);font-size:15px}footer button{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;padding:10px 8px;cursor:pointer}
+a.go{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;background:var(--go);color:#fff;font-weight:700;text-decoration:none;margin-bottom:6px}
+#ios video{display:block;width:100%;max-width:300px;height:auto;aspect-ratio:9/16;margin:12px auto;border:1px solid var(--line);border-radius:16px;background:#f3f5f4}#ios li p{margin:0}.clip{margin:12px 0 0}
+.tabs{display:flex;gap:4px;padding:4px;margin:8px 0 12px;border-radius:12px;background:var(--box)}.tabs button{flex:1;min-height:44px;border:0;border-radius:9px;background:none;color:var(--sub);font:inherit;font-size:15px;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--bg);color:var(--fg);font-weight:700}
 </style></head><body><main>
 <h1 id="title">RIZZ Notch 설치</h1><p class="sub" id="sub"></p>
 
@@ -43,12 +46,20 @@ footer{border-top:1px solid var(--line);margin-top:12px;padding-top:16px;color:v
 </details></section>
 
 <section id="ios"><ol>
-<li><b>녹음 주소를 복사해요</b><code id="rec2">https://erp.glowuprizz.com/archive?record=private</code><button class="go" data-copy="rec2">주소 복사</button></li>
-<li><b>단축어를 만들어요</b>단축어 앱에서 + 를 누르고 <strong>URL 열기</strong>를 찾아 넣은 뒤 주소를 붙여 넣어요. 이름은 ERP 녹음으로 해요.</li>
-<li><b>홈 화면에 추가해요</b>위쪽의 단축어 이름을 누르고 <strong>홈 화면에 추가</strong>를 골라요.</li>
-<li><b>버튼을 한 번 눌러요</b>ERP에 로그인하고 마이크를 허용해요.<span class="note">매번 물으면 Safari 주소창의 메뉴에서 웹 사이트 설정, 마이크, 허용을 골라요.</span></li>
-<li><b>슬랙봇 위젯을 추가해요</b>홈 화면을 길게 누르고 위젯 추가에서 Slack을 찾아요.</li>
-</ol></section>
+<li><b>단축어를 받아요</b><a class="go" href="https://www.icloud.com/shortcuts/a93472804da34201be495723b9459841">슬랙봇 단축어 받기</a><span class="note">단축어 앱이 열리면 <strong>단축어 추가</strong>를 눌러요. 슬랙봇 음성, 슬랙봇에 메시지, ERP 녹음을 골라 여는 메뉴예요. Slack 앱에 로그인돼 있어야 해요.</span>
+<details class="clip"><summary>받는 방법 영상 보기</summary><video src="ios/get.mp4" poster="ios/get.jpg" width="720" height="1280" controls muted playsinline preload="none" aria-label="단축어 받는 방법"></video></details></li>
+<li><b>편한 곳 하나에 넣어요</b><div class="tabs"><button data-clip="home" aria-pressed="true">홈 화면</button><button data-clip="action" aria-pressed="false">동작 버튼</button><button data-clip="lock" aria-pressed="false">잠금화면</button></div>
+<div id="clip-home"><span class="note">앱처럼 아이콘이 생겨요.</span><video src="ios/home.mp4" poster="ios/home.jpg" width="720" height="1280" controls muted playsinline preload="none" aria-label="홈 화면에 넣는 방법"></video><p>단축어 앱에서 <strong>슬랙봇</strong> 이름 쪽을 누르고, 맨 위 이름 → <strong>홈 화면에 추가</strong> → 오른쪽 위 체크를 눌러요.</p></div>
+<div id="clip-action" hidden><span class="note">왼쪽 옆 버튼을 꾹 누르면 열려요. 아이폰 15 Pro, 16 이후 기종에 있어요.</span><video src="ios/action.mp4" poster="ios/action.jpg" width="720" height="1280" controls muted playsinline preload="none" aria-label="동작 버튼에 넣는 방법"></video><p><strong>설정 → 동작 버튼</strong>에서 단축어가 나올 때까지 옆으로 밀고, 아래 이름을 눌러 <strong>슬랙봇</strong>을 골라요.</p></div>
+<div id="clip-lock" hidden><span class="note">잠금화면 왼쪽 아래 손전등 자리를 바꿔요. iOS 18부터 돼요.</span><video src="ios/lock.mp4" poster="ios/lock.jpg" width="720" height="1280" controls muted playsinline preload="none" aria-label="잠금화면 손전등 자리에 넣는 방법"></video><p><strong>설정 → 배경화면 → 사용자화</strong>에서 손전등의 − 를 누르고, 빈 자리의 + → <strong>단축어</strong> → <strong>슬랙봇</strong> → 완료를 눌러요.</p></div></li>
+<li><b>처음 한 번만 허용해요</b>메뉴에서 ERP 녹음을 고르면 <strong>녹음이 바로 시작돼요</strong>. 처음에는 ERP에 로그인하고 마이크를 허용해요.<span class="note">녹음하는 동안에는 화면을 끄거나 다른 앱으로 가지 마세요. 소리가 끊길 수 있어요.</span><span class="note">마이크를 매번 물으면 Safari 주소창의 메뉴에서 웹 사이트 설정, 마이크, 허용을 골라요.</span></li>
+</ol>
+<details><summary>단축어가 안 받아지나요?</summary>
+<p>ERP 녹음만 여는 단축어를 직접 만들 수 있어요.</p>
+<p><b>녹음 주소를 복사해요</b><code id="rec2">https://erp.glowuprizz.com/archive?record=private</code><button class="go" data-copy="rec2">주소 복사</button></p>
+<p><b>단축어를 만들어요</b>단축어 앱에서 + 를 누르고 <strong>URL 열기</strong>를 찾아 넣은 뒤 주소를 붙여 넣어요. 이름은 ERP 녹음으로 해요.</p>
+<p><b>홈 화면에 추가해요</b>위쪽의 단축어 이름을 누르고 <strong>홈 화면에 추가</strong>를 골라요.</p>
+</details></section>
 
 <section id="android"><ol>
 <li><b>녹음 버튼을 설치해요</b><button class="go" id="add">ERP 녹음 설치</button><span class="note" id="addnote">버튼을 누르고, 뜨는 창에서 설치를 한 번 더 눌러요.</span><button class="go" id="viachrome" style="margin-top:14px;background:none;border:1px solid var(--line);color:inherit" hidden>안 되면 크롬에서 설치하기</button></li>
@@ -69,7 +80,7 @@ const ua=navigator.userAgent, names={mac:"맥",win:"윈도우",ios:"아이폰",a
 // 아이패드는 자신을 맥이라고 알려서 터치 여부로 가른다
 const me=/Android/.test(ua)?"android":/iPhone|iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Windows/.test(ua)?"win":"mac";
 function show(d){for(const s of document.querySelectorAll("section"))s.classList.toggle("on",s.id===(d==="mac"||d==="win"?"pc":d));
- title.textContent=d==="mac"||d==="win"?"RIZZ Notch 설치":d==="android"?"ERP 녹음, 슬랙봇 추가":"ERP 녹음 버튼 추가";keys.textContent=d==="win"?"Ctrl+Shift+E":"⌘⇧E";here.textContent=d==="win"?"이 PC":"이 Mac";macmore.hidden=d==="win";for(const e of document.querySelectorAll("[data-os]"))e.hidden=e.dataset.os!==d;sub.textContent=names[d]+"용 안내예요. 순서대로만 하면 돼요."}
+ title.textContent=d==="mac"||d==="win"?"RIZZ Notch 설치":"ERP 녹음, 슬랙봇 추가";keys.textContent=d==="win"?"Ctrl+Shift+E":"⌘⇧E";here.textContent=d==="win"?"이 PC":"이 Mac";macmore.hidden=d==="win";for(const e of document.querySelectorAll("[data-os]"))e.hidden=e.dataset.os!==d;sub.textContent=names[d]+"용 안내예요. 순서대로만 하면 돼요."}
 show(me);
 // 갤럭시: 먼저 쓰던 브라우저로 연다(슬랙 같은 앱 안에서는 설치가 안 된다). 설치 신호를 주는 브라우저는 버튼 하나로 설치하고, 설치 버튼을 눌러도 신호가 없을 때만 메뉴 순서를 보여 준다
 // 한 페이지에서 아이콘 두 개를 설치한다. 브라우저는 앱 정보(manifest)를 하나만 읽어서, 누른 버튼에 맞게 바꾸고 새 설치 신호를 기다린다
@@ -96,6 +107,8 @@ botstep.hidden=!opened||br==="app";
 addbot.addEventListener("click",async()=>{if(addbot.dataset.wait)return;addbot.dataset.wait=1;pick("bot");await signal(4000);delete addbot.dataset.wait; // 신호가 없으면 슬랙봇 화면으로 넘어가 메뉴 순서를 보여 준다
  if(!ask){location.href="slackbot/?open=1";return}
  const e=ask;ask=null;await e.prompt()});
-document.addEventListener("click",async e=>{const b=e.target;if(b.dataset.to){show(b.dataset.to);scrollTo(0,0)}
+document.addEventListener("click",async e=>{const b=e.target;
+ if(b.dataset.clip)for(const t of document.querySelectorAll("[data-clip]")){const on=t===b,box=document.getElementById("clip-"+t.dataset.clip);t.setAttribute("aria-pressed",on);box.hidden=!on;if(!on)box.querySelector("video").pause()}
+ if(b.dataset.to){show(b.dataset.to);scrollTo(0,0)}
  if(b.dataset.copy){const el=document.getElementById(b.dataset.copy),old=b.textContent;try{await navigator.clipboard.writeText(el.textContent);b.textContent="복사했어요"}catch{getSelection().selectAllChildren(el);b.textContent="위 글을 길게 눌러 복사해 주세요"}setTimeout(()=>b.textContent=old,2500)}});
 </script></body></html>
