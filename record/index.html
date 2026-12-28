@@ -1,9 +1,15 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ERP 녹음</title><link rel="manifest" href="../app.webmanifest"><link rel="icon" href="../assets/record-192.png">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#121316;font:18px/1.5 sans-serif}a{display:block;padding:18px 32px;border-radius:14px;background:#d92d35;color:#fff;font-weight:700;text-decoration:none}</style>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;box-sizing:border-box;background:#121316;color:#a3a9b4;font:17px/1.6 sans-serif;text-align:center;word-break:keep-all}a{display:block;padding:18px 32px;border-radius:14px;background:#d92d35;color:#fff;font-weight:700;font-size:18px;text-decoration:none}p{margin:0;max-width:320px}</style>
 </head><body><a href="https://erp.glowuprizz.com/archive?record=private">녹음 열기</a>
+<p id="tip" hidden>녹음은 브라우저에서 열려요. 녹음 중이면 브라우저의 녹음 화면으로 돌아가세요.</p>
 <script>
-// 홈 화면 아이콘을 누르면 이 화면이 열리고 곧바로 녹음 화면으로 간다. 녹음을 닫고 돌아오면 위 버튼이 남는다
-if(performance.getEntriesByType("navigation")[0]?.type!=="back_forward")location.href=document.querySelector("a").href
+// 홈 화면 아이콘을 누르면 이 화면이 열리고 곧바로 녹음 화면으로 간다.
+// 갤럭시에서는 앱 안이 아니라 브라우저에서 연다. 앱 안에서 열면 아이콘을 다시 누를 때 녹음 화면이 첫 화면으로 밀려나 녹음이 끊긴다.
+// 브라우저에서는 새 탭이 열리고, ERP가 이미 녹음 중인 것을 알아보고 새로 시작하지 않는다.
+// 이 앱을 그린 브라우저를 부르면 앱 안에서 그대로 열려서 다른 쪽을 부른다(크롬으로 설치했으면 삼성 인터넷, 반대면 크롬). 없으면 여기서 연다
+const a=document.querySelector("a"),ua=navigator.userAgent,url=a.href;
+if(/Android/.test(ua)){tip.hidden=false;a.href="intent://"+url.slice(8)+"#Intent;scheme=https;package="+(/SamsungBrowser/.test(ua)?"com.android.chrome":"com.sec.android.app.sbrowser")+";S.browser_fallback_url="+encodeURIComponent(url)+";end"}
+if(performance.getEntriesByType("navigation")[0]?.type!=="back_forward")location.href=a.href
 </script></body></html>
