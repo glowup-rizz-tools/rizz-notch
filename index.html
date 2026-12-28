@@ -25,8 +25,9 @@ ol.steps{display:grid;grid-template-columns:1fr 1fr;gap:24px 12px;margin:0 0 20p
 #ios .warn,#android .warn{border-left:4px solid var(--go);margin:0 0 20px!important}
 .film{text-align:center}.film video{margin:0 auto 16px!important}
 .tip{margin:-8px 0 16px!important}
-body.ph main{padding-top:32px}body.ph .sub{margin-bottom:20px}body.ph footer button{border:1px solid var(--line);border-radius:999px;text-decoration:none;padding:8px 16px;margin:8px 6px 0 0}body.ph footer button.now{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+#phones{display:none}.mob #phones{display:flex;gap:4px;padding:4px;margin:0 0 28px;border-radius:14px;background:var(--box)}#phones button{flex:1;min-height:46px;border:0;border-radius:11px;background:none;color:var(--sub);font:inherit;font-size:16px;cursor:pointer}#phones button.now{background:var(--fg);color:var(--bg);font-weight:700}.mob footer{display:none}body.ph main{padding-top:32px}body.mob main{padding-top:20px}body.ph .sub{margin-bottom:20px}body.ph footer button{border:1px solid var(--line);border-radius:999px;text-decoration:none;padding:8px 16px;margin:8px 6px 0 0}body.ph footer button.now{background:var(--fg);border-color:var(--fg);color:var(--bg)}
 </style></head><body><main>
+<div id="phones" role="group" aria-label="휴대폰 고르기"><button data-to="ios">아이폰</button><button data-to="android">갤럭시</button></div>
 <h1 id="title">RIZZ Notch 설치</h1><p class="sub" id="sub"></p>
 
 <section id="pc"><p class="hero"><img src="assets/hero.jpg" alt="RIZZ Notch 화면"></p><ol>
@@ -109,8 +110,8 @@ const ua=navigator.userAgent, names={mac:"맥",win:"윈도우",ios:"아이폰",a
 // 아이패드는 자신을 맥이라고 알려서 터치 여부로 가른다. 갤럭시는 「PC 버전으로 보기」, 큰 탭, DeX에서 리눅스라고만 알려 준다
 const me=/Android|Linux/.test(ua)?"android":/iPhone|iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Windows/.test(ua)?"win":"mac";
 function show(d){for(const s of document.querySelectorAll("section"))s.classList.toggle("on",s.id===(d==="mac"||d==="win"?"pc":d));
- document.body.classList.toggle("ph",d==="ios"||d==="android");for(const b of document.querySelectorAll("footer [data-to]"))b.classList.toggle("now",b.dataset.to===d);title.textContent=d==="mac"||d==="win"?"RIZZ Notch 설치":"무엇을 추가할까요?";keys.textContent=d==="win"?"Ctrl+Shift+E":"⌘⇧E";here.textContent=d==="win"?"이 PC":"이 Mac";macmore.hidden=d==="win";manual.hidden=d==="ios"||d==="android";for(const e of document.querySelectorAll("[data-os]"))e.hidden=e.dataset.os!==d;sub.textContent=names[d]+"용 안내예요. "+(d==="mac"||d==="win"?"순서대로만 하면 돼요.":"누르면 방법이 나와요.")}
-show(me);
+ document.body.classList.toggle("ph",d==="ios"||d==="android");for(const b of document.querySelectorAll("[data-to]")){b.classList.toggle("now",b.dataset.to===d);b.setAttribute("aria-pressed",b.dataset.to===d)}title.textContent=d==="mac"||d==="win"?"RIZZ Notch 설치":"무엇을 추가할까요?";keys.textContent=d==="win"?"Ctrl+Shift+E":"⌘⇧E";here.textContent=d==="win"?"이 PC":"이 Mac";macmore.hidden=d==="win";manual.hidden=d==="ios"||d==="android";for(const e of document.querySelectorAll("[data-os]"))e.hidden=e.dataset.os!==d;sub.textContent=names[d]+"용 안내예요. "+(d==="mac"||d==="win"?"순서대로만 하면 돼요.":"누르면 방법이 나와요.")}
+document.body.classList.toggle("mob",me==="ios"||me==="android");show(me);
 // 갤럭시: 먼저 쓰던 브라우저로 연다(슬랙 같은 앱 안에서는 설치가 안 된다). 설치 신호를 주는 브라우저는 버튼 하나로 설치하고, 설치 버튼을 눌러도 신호가 없을 때만 메뉴 순서를 보여 준다
 let ask=null;const opened=/[?&](open|chrome)=/.test(location.search);
 const br=/; wv\)|KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV/.test(ua)?"app":/SamsungBrowser/.test(ua)?"samsung":/Firefox/.test(ua)?"firefox":/EdgA|OPR|Whale|DuckDuckGo/.test(ua)?"other":"chrome";
