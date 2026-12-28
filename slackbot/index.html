@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>갤럭시 슬랙봇 설치</title><link rel="manifest" href="app.webmanifest"><link rel="icon" href="icon-192.png">
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;box-sizing:border-box;background:#121316;color:#f1f2f4;font:17px/1.6 sans-serif;text-align:center;word-break:keep-all}img{width:88px}h1{font-size:24px;margin:0}p{margin:0;max-width:340px;color:#a3a9b4}a,button{display:block;box-sizing:border-box;width:280px;padding:16px;border:0;border-radius:14px;background:#f2b51d;color:#16181d;font:700 18px sans-serif;text-decoration:none;cursor:pointer}button:disabled{background:#2c2f36;color:#a3a9b4}[hidden]{display:none}</style></head><body><img src="icon-192.png" alt=""><h1>슬랙봇 버튼 추가</h1>
+<button id="add">브라우저에서 열기</button><p id="note">브라우저가 열리면 거기서 설치해요.</p>
+<script>
+// ERP 녹음 설치와 같은 방식이다. 먼저 크롬(크롬에서 보고 있으면 삼성 인터넷)으로 열고, 거기서 설치 신호를 기다린다
+const ua=navigator.userAgent,opened=/[?&]open=/.test(location.search),samsung=/SamsungBrowser/.test(ua),plain=!/; wv\)|KAKAOTALK|NAVER\(inapp|SamsungBrowser|Firefox|EdgA|OPR|Whale|DuckDuckGo/.test(ua);
+let ask=null;
+const go=()=>{const u=location.host+location.pathname+"?open=1";location.href="intent://"+u+"#Intent;scheme=https;package="+(plain?"com.sec.android.app.sbrowser;S.browser_fallback_url="+encodeURIComponent("https://"+u):"com.android.chrome")+";end"};
+const ready=()=>{add.textContent="슬랙봇 설치";note.textContent="버튼을 누르고, 뜨는 창에서 설치를 한 번 더 눌러요."};
+const steps=()=>{note.innerHTML=samsung?"메뉴(≡) → 현재 페이지 추가 → 홈 화면 → 추가를 눌러요.":"오른쪽 위 ⋮ → 홈 화면에 추가 → 설치를 눌러요. 이미 설치했다면 홈 화면에서 슬랙봇을 찾아요."};
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;if(opened)ready()});
+addEventListener("appinstalled",()=>{ask=null;add.disabled=true;add.textContent="설치했어요";note.textContent="홈 화면이나 앱 목록에서 슬랙봇을 눌러요."});
+if(!/Android/.test(ua)){add.hidden=true;note.textContent="갤럭시에서 이 페이지를 열어 주세요."}else if(opened)ready();
+add.onclick=async()=>{if(!opened)return go();for(let i=0;i<15&&!ask;i++)await new Promise(f=>setTimeout(f,200));if(!ask)return steps();const e=ask;ask=null;await e.prompt()};
+</script></body></html>

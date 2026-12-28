@@ -1,0 +1,32 @@
+{
+  "id": "/rizz-notch/slackbot/",
+  "name": "슬랙봇 열기",
+  "short_name": "슬랙봇",
+  "description": "슬랙 앱의 슬랙봇 대화를 엽니다",
+  "lang": "ko",
+  "start_url": "open.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121316",
+  "theme_color": "#121316",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

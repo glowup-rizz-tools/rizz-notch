@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>슬랙봇</title><link rel="manifest" href="app.webmanifest"><link rel="icon" href="icon-192.png">
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;box-sizing:border-box;background:#121316;color:#f1f2f4;font:17px/1.6 sans-serif;text-align:center;word-break:keep-all}img{width:88px}h1{font-size:24px;margin:0}p{margin:0;max-width:340px;color:#a3a9b4}a,button{display:block;box-sizing:border-box;width:280px;padding:16px;border:0;border-radius:14px;background:#f2b51d;color:#16181d;font:700 18px sans-serif;text-decoration:none;cursor:pointer}button:disabled{background:#2c2f36;color:#a3a9b4}[hidden]{display:none}</style></head><body><img src="icon-192.png" alt="">
+<a href="intent://user?team=T0BCYP2S1E0&id=USLACKBOT#Intent;scheme=slack;package=com.Slack;end">슬랙봇 열기</a>
+<p>ERP 녹음 중에는 열지 마세요. 녹음 소리가 끊길 수 있어요.</p>
+<script>
+// 홈 화면 아이콘을 누르면 이 화면이 열리고 곧바로 슬랙 앱으로 간다. 안드로이드가 막으면 위 버튼을 누른다
+if(/Android/.test(navigator.userAgent)&&performance.getEntriesByType("navigation")[0]?.type!=="back_forward")location.href=document.querySelector("a").href
+</script></body></html>
