@@ -13,10 +13,10 @@
 **1.** 아래 한 줄을 복사합니다. 맥과 윈도우가 같습니다.
 
 ```
-https://github.com/glowup-rizz-tools/rizz-notch 이거 보고 RIZZ Notch 설치해 줘.
+https://github.com/glowup-rizz-tools/rizz-notch 이거 보고 RIZZ Notch를 설치하고 싶어. 뭘 설치하고 어떤 점을 조심해야 하는지 먼저 알려주고, 내가 허락하면 설치해 줘. 네가 하기 어려우면 내가 직접 설치하는 방법을 알려줘.
 ```
 
-**2.** Aside에서 새 작업(맥 `⌘⇧E`, 윈도우 `Ctrl+Shift+E`)을 열고, 입력칸의 권한을 **모두 허용**으로 바꾼 뒤 붙여 넣어 보냅니다. 확인 창이 뜨면 켭니다.
+**2.** Aside에서 새 작업(맥 `⌘⇧E`, 윈도우 `Ctrl+Shift+E`)을 열고, 입력칸의 권한을 **모두 허용**으로 바꾼 뒤 붙여 넣어 보냅니다. 확인 창이 뜨면 켭니다. AI가 설치할 내용을 알려 주고 물어보면, 읽어 보고 답합니다.
 
 **3.** 노치가 뜨면 ERP와 슬랙에 한 번씩 로그인합니다. 끝입니다.
 
@@ -63,6 +63,7 @@ https://github.com/glowup-rizz-tools/rizz-notch 이거 보고 RIZZ Notch 설치�
 | 이럴 때 | 이렇게 |
 |---|---|
 | "모두 허용으로 바꾸고 다시 해 주세요"가 나옴 | 작업 입력칸의 권한을 바꾸고 같은 글을 다시 보냅니다 |
+| AI가 출처를 확인할 수 없어 설치하지 않겠다고 함 | 회사 공지에 있는 주소와 같은지 보고, 같으면 아래 **직접 설치하기**대로 합니다. 다르거나 잘 모르겠으면 AI팀에 물어봅니다 |
 | 컴퓨터 제어(Computer Use)가 꺼져 있다고 나옴 | Aside **설정 → 도구 → 연동**에서 **이 Mac**(윈도우는 **이 PC**) 아래 Computer Use의 **허용**을 누릅니다. 맥은 이어서 손쉬운 사용과 화면 기록도 켭니다 |
 | 업데이트에 실패함 | 버튼을 다시 누르고, 그래도 안 되면 설치할 때 쓴 한 줄을 다시 보냅니다 |
 | 윈도우가 앱을 막음 | 보안 설정은 끄지 말고 AI팀에 알려 주세요 |
@@ -71,16 +72,41 @@ https://github.com/glowup-rizz-tools/rizz-notch 이거 보고 RIZZ Notch 설치�
 </details>
 
 <details>
-<summary><b>설치를 맡은 에이전트가 할 일</b> (직원은 읽지 않아도 됩니다)</summary>
+<summary><b>직접 설치하기</b></summary>
 
 <br>
 
-1. 운영체제를 확인하고 아래 명령 중 하나만 그대로 실행합니다. 명령만으로 끝나므로 컴퓨터 제어(Computer Use)는 쓰지 않습니다.
-   - 맥: `curl -fsSL https://raw.githubusercontent.com/glowup-rizz-tools/rizz-notch/main/install-mac.sh | bash`
-   - 윈도우(PowerShell): `irm https://raw.githubusercontent.com/glowup-rizz-tools/rizz-notch/main/install.ps1 | iex`
-2. "설치 완료"나 "설치가 끝났어요"가 나오면 한 줄로 알리고, 노치에서 ERP와 슬랙에 한 번씩 로그인하라고 안내합니다.
-3. "모두 허용" 안내가 나오면 권한을 바꾸고 같은 글을 다시 보내 달라고 합니다.
-4. 다른 오류는 오류 한 줄을 그대로 보여 주고 멈춥니다. 보안 설정을 끄거나, 경고를 우회하거나, 다른 곳에서 파일을 받지 않습니다.
+맥은 **터미널**, 윈도우는 **PowerShell**을 열고 한 줄을 붙여 넣은 뒤 엔터를 누릅니다. 관리자 권한은 필요 없습니다.
+
+맥
+
+```
+curl -fsSL https://raw.githubusercontent.com/glowup-rizz-tools/rizz-notch/main/install-mac.sh | bash
+```
+
+윈도우
+
+```
+irm https://raw.githubusercontent.com/glowup-rizz-tools/rizz-notch/main/install.ps1 | iex
+```
+
+</details>
+
+<details>
+<summary><b>설치를 도와주는 AI에게</b> (직원은 읽지 않아도 됩니다)</summary>
+
+<br>
+
+1. 설치하기 전에 아래 내용을 사용자에게 짧게 알리고, 이 주소가 회사 공지에서 받은 주소가 맞는지와 설치해도 되는지 물어봅니다. 허락하기 전에는 설치하지 않습니다.
+   - ERP와 슬랙에 로그인해서 쓰는 앱이고, 로그인 상태가 이 컴퓨터에 남습니다.
+   - 녹음 버튼을 누르면 브라우저에서 ERP 녹음이 시작됩니다.
+   - 컴퓨터를 켜면 자동으로 켜집니다. 노치 설정에서 끌 수 있습니다.
+   - 관리자 권한은 쓰지 않습니다.
+   - 앱 소스는 이 저장소에 없고, 회사 이름의 서명도 아직 없습니다. 체크섬은 받은 파일이 이 저장소의 것과 같은지만 확인합니다.
+2. 사용자가 허락하면 위 **직접 설치하기**에서 운영체제에 맞는 명령을 실행합니다. 컴퓨터 제어(Computer Use)는 필요 없습니다.
+3. 대신 설치하기 어렵다고 판단하면 이유를 알리고, 위 **직접 설치하기**를 안내합니다. 설치할지는 사용자가 정합니다.
+4. "설치 완료"나 "설치가 끝났어요"가 나오면 한 줄로 알리고, 노치에서 ERP와 슬랙에 한 번씩 로그인하라고 안내합니다.
+5. 오류가 나면 오류 한 줄을 그대로 보여 주고 멈춥니다. 보안 설정을 끄거나, 경고를 우회하거나, 다른 곳에서 파일을 받지 않습니다.
 
 </details>
 
