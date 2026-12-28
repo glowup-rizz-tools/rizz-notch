@@ -24,6 +24,7 @@
   $Work    = Join-Path $Root 'RIZZ Notch.download'
   $RegKey  = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\RIZZ Notch'
   $step    = '준비'
+  $smart   = $false
 
   # 노치의 업데이트 버튼이 진행 막대와 실패한 이유를 보여 줄 수 있게 적어 둔다. 적지 못해도 설치는 계속한다
   function Set-Progress($text) {
@@ -91,6 +92,27 @@
     }
     Get-Process -Name 'RIZZ Notch' -ErrorAction SilentlyContinue | Stop-Process -Force
     Start-Sleep -Seconds 1
+  }
+
+  # 스마트 앱 컨트롤이 켜져 있으면 1이다. 2는 지켜보기만 하는 상태라 막지 않는다. 읽지 못하면 켜져 있다고 하지 않는다
+  function Test-SmartControl {
+    try { (Get-ItemProperty -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Control\CI\Policy' -ErrorAction Stop).VerifiedAndReputablePolicyState -eq 1 } catch { $false }
+  }
+
+  # 끌지는 쓰는 사람이 정한다. 여기서는 설정 창을 열고 방법만 알려 준다
+  function Show-SmartHelp {
+    try { Start-Process 'windowsdefender://smartapp/' } catch {}
+    Write-Host ''
+    Write-Host '설치는 됐는데, 윈도우의 "스마트 앱 컨트롤"이 RIZZ Notch를 막고 있어요.' -ForegroundColor Yellow
+    Write-Host 'RIZZ Notch에 아직 회사 서명이 없어서 그래요. 아래처럼 하면 열려요.'
+    Write-Host ''
+    Write-Host '  1. 지금 열린 "스마트 앱 컨트롤" 창에서 [끄기]를 눌러요.' -ForegroundColor Cyan
+    Write-Host '     창이 안 보이면: Windows 보안 > 앱 및 브라우저 컨트롤 > 스마트 앱 컨트롤 설정'
+    Write-Host '  2. 바탕화면의 RIZZ Notch를 두 번 눌러요. 다시 설치하지 않아도 돼요.' -ForegroundColor Cyan
+    Write-Host '     안 열리면 컴퓨터를 다시 시작한 뒤 눌러 보세요.'
+    Write-Host ''
+    Write-Host '끄면 서명이 없는 다른 앱도 막지 않으니, 모르는 앱은 열지 마세요. 백신은 그대로 켜져 있어요.'
+    Write-Host '끄기 어렵거나 그래도 안 열리면 이 화면을 찍어 AI팀에 보내 주세요.'
   }
 
   # 한국어가 아닌 윈도우에서는 한글 이름으로 바로 저장이 안 될 수 있어, 영어로 만들고 이름을 바꾼다
@@ -184,6 +206,7 @@ Remove-Item -LiteralPath $dir -Recurse -Force
       Start-Sleep -Milliseconds 500
       $on = [bool](Get-Process -Name 'RIZZ Notch' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $Exe })
     }
+    if (-not $on -and (Test-SmartControl)) { $smart = $true; throw '스마트 앱 컨트롤이 앱을 막았어요' }
     if (-not $on) { throw '설치는 됐지만 앱이 켜지지 않았어요. 윈도우 보안이 막았을 수 있어요' }
 
     foreach ($p in $New, $Old, $Work) { Remove-Folder $p }
@@ -191,6 +214,7 @@ Remove-Item -LiteralPath $dir -Recurse -Force
   } catch {
     foreach ($p in $New, $Work) { Remove-Folder $p }
     Set-Progress "실패 [$step] $($_.Exception.Message)"
+    if ($smart -and -not $env:RIZZ_UPDATE) { Show-SmartHelp; return } # 다시 켜면 막혔다는 창만 또 뜬다
     Write-Host "설치하지 못했어요 [$step] $($_.Exception.Message) 이 줄을 AI팀에 보내 주세요." -ForegroundColor Red
     # 앱을 끈 뒤에 실패했으면 다시 켠다
     if ((Test-Path -LiteralPath $Exe) -and -not (Get-Process -Name 'RIZZ Notch' -ErrorAction SilentlyContinue)) { Start-Process explorer.exe -ArgumentList "`"$Exe`"" }
