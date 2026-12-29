@@ -5,7 +5,7 @@
   "description": "ERP 비공개 녹음을 바로 엽니다",
   "lang": "ko",
   "start_url": "record/",
-  "scope": "./",
+  "scope": "record/",
   "display": "standalone",
   "background_color": "#121316",
   "theme_color": "#121316",
