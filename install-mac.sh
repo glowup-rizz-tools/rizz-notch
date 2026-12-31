@@ -3,14 +3,15 @@
 # 관리자 암호를 쓰지 않고, 보안 설정을 바꾸지 않는다
 set -euo pipefail
 
-VERSION="0.18.3"
-SHA="bfecb35161b963cd374bab1d751dab34511f0ead8a0828b26bda675e6265fce1"
-FROM="${RIZZ_BASE:-https://github.com/glowup-rizz-tools/rizz-notch/releases/download/v0.18.4}"
+VERSION="0.19.1"
+SHA="9e47f87a07e0eaeb78974b11f07f476239506c9eea64b325692f66897f58f982"
+FROM="${RIZZ_BASE:-https://github.com/glowup-rizz-tools/rizz-notch/releases/download/v0.19.1}"
 NAME="RIZZ Notch"
 ID="com.glowuprizz.notch.mac"
 WORK=""
 APP=""
 STOPPED=""
+PREVIOUS=""
 
 # 노치의 업데이트 버튼이 진행 막대와 실패한 이유를 보여 줄 수 있게 적어 둔다
 progress() { if [ -n "${RIZZ_PROGRESS:-}" ]; then echo "$1" > "$RIZZ_PROGRESS" || true; fi; }
@@ -34,7 +35,11 @@ stop_app() {
 }
 
 # 방금 끈 앱은 맥이 바로 다시 켜 주지 않을 때가 있다
-open_app() { for _ in 1 2 3 4 5; do open "$APP" && return 0; sleep 1; done; return 1; }
+open_app() { for _ in 1 2 3 4 5; do
+  if [ -n "$PREVIOUS" ]; then open "$APP" --args --rizz-previous-version "$PREVIOUS" && return 0
+  else open "$APP" && return 0; fi
+  sleep 1
+  done; return 1; }
 
 # 받는 도중 끊긴 스크립트가 반만 실행되지 않게 전부 main 안에 둔다
 main() {
@@ -67,6 +72,10 @@ main() {
   codesign --verify --strict "$new" 2>/dev/null || fail "앱 파일이 손상됐어요"
   [ "$(plutil -extract CFBundleIdentifier raw "$new/Contents/Info.plist")" = "$ID" ] || fail "다른 앱이 들어 있어요"
 
+  # 기존 앱에 버전 기록이 없던 첫 패치노트 배포도 구분한다.
+  if [ -f "$APP/Contents/Info.plist" ]; then
+    PREVIOUS="$(plutil -extract CFBundleShortVersionString raw "$APP/Contents/Info.plist" 2>/dev/null || true)"
+  fi
   progress 90
   sleep 0.6 # 막대가 다 찬 것을 보고 꺼지게 한다
   if [ -z "${RIZZ_TEST:-}" ]; then stop_app; fi

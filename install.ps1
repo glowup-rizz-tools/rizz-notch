@@ -9,12 +9,12 @@
   $ProgressPreference = 'SilentlyContinue' # 5.1은 진행 막대를 그리느라 큰 파일을 아주 느리게 받는다
 
   # 노치의 업데이트 버튼도 이 파일을 쓴다. 버전과 체크섬은 make.js가 넣는다
-  $Version   = '0.18.4'
+  $Version   = '0.19.1'
   $Repo      = 'glowup-rizz-tools/rizz-notch'
-  $AppSha    = '70299c2893a8a94e424053b547dea80c8ed2a004176dd212f32ae5fe905ec2ae'
+  $AppSha    = '63c35c1bd435bef7fab3d1d228ead630cac369ca75e0e792a90c88ae701667e4'
   $RecordSha = 'f71ab7b65ab1922b54283b05a996756b6a402c5cf63c5a7bb506d0cad0887724'
 
-  $From    = "https://github.com/$Repo/releases/download/v0.18.4"
+  $From    = "https://github.com/$Repo/releases/download/v0.19.1"
   $Root    = Join-Path $env:LOCALAPPDATA 'Programs'
   $Dir     = Join-Path $Root 'RIZZ Notch'
   $New     = Join-Path $Root 'RIZZ Notch.new'
@@ -150,6 +150,11 @@
     if (-not (Test-Path -LiteralPath (Join-Path $made 'RIZZ Notch.exe'))) { throw '압축 파일 안에 앱이 없어요' }
     Copy-Item -LiteralPath $rec -Destination (Join-Path $made 'ERP-Record.exe')
 
+    # 패치노트가 없던 버전에서 처음 올릴 때도 이전 버전을 확인한다.
+    if (Test-Path -LiteralPath $Exe) {
+      $prev = (Get-ItemProperty -LiteralPath $RegKey -Name DisplayVersion -ErrorAction SilentlyContinue).DisplayVersion
+      if ($prev -match '^\d+\.\d+\.\d+$') { [IO.File]::WriteAllText((Join-Path $made 'previous-version.txt'), $prev) }
+    }
     $step = '앱 바꾸기'
     Set-Progress 98
     Start-Sleep -Milliseconds 800 # 막대가 다 찬 것을 보고 꺼지게 한다
